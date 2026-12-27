@@ -1,4 +1,4 @@
-@model CrudVm
+﻿@model CrudVm
 <h2>@Model.Titre</h2>
 <form method="get" class="d-flex gap-2 mb-2">
   <input name="q" value="@Context.Request.Query["q"]" placeholder="Recherche" class="form-control">
@@ -6,7 +6,7 @@
   <button class="btn btn-primary">OK</button>
 </form>
 <a asp-action="Create">Ajouter</a>
-@if (Model.Titre == "Livre") { <a asp-action="Ajouter">| Ajouter (ViewModel)</a> }
+@if (Model.Titre == "Livre") { <a asp-action="Ajouter">Ajouter (ViewModel)</a> }
 <table class="table">
   <tr>@foreach (var h in Model.Headers) { <th>@h</th> }<th></th></tr>
   @foreach (var r in Model.Rows)
