@@ -1,0 +1,12 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model LivreFormVm
+<form method="post" asp-action="Ajouter">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <input asp-for="Livre.Titre" placeholder="Titre" class="form-control">
+  <input asp-for="Livre.Auteur" placeholder="Auteur" class="form-control">
+  <input asp-for="Livre.ISBN" placeholder="ISBN" class="form-control">
+  <input asp-for="Livre.DatePublication" class="form-control">
+  <label><input asp-for="Livre.Disponible"> Disponible</label>
+  <select asp-for="Livre.CategorieId" asp-items='new SelectList(Model.Categories, "Id", "Libelle")' class="form-select"></select>
+  <button class="btn btn-primary">Ajouter</button>
+</form>

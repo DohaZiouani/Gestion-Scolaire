@@ -1,0 +1,3 @@
+@if (ViewBag.Nom == null) { <p>Aucune information en session.</p> <a asp-action="Index">Saisir</a> }
+else { <p>@ViewBag.Nom - @ViewBag.Email</p> <form method="post" asp-action="Deconnexion"><button>Déconnexion</button></form> }
+<p>Visites : @ViewBag.Visites</p>

@@ -1,0 +1,16 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model object
+@{ var id = ((IEntity)Model).Id; }
+<form method="post" asp-antiforgery="true">
+  <div asp-validation-summary="All" class="text-danger"></div>
+  <input type="hidden" name="Id" value="@id">
+  @foreach (var p in ViewData.ModelMetadata.Properties.Where(p => !p.IsComplexType && p.PropertyName != "Id"))
+  {
+    var name = p.PropertyName!;
+    <div class="mb-2"><label>@name</label><br>
+      @if (ViewData["opt_" + name] is SelectList list) { <select name="@name" class="form-select" asp-items="list"></select> }
+      else { @Html.Editor(name) }
+      <span class="text-danger">@Html.ValidationMessage(name)</span></div>
+  }
+  <button class="btn btn-primary">Enregistrer</button> <a asp-action="Index">Retour</a>
+</form>

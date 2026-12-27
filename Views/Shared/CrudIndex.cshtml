@@ -1,0 +1,18 @@
+@model CrudVm
+<h2>@Model.Titre</h2>
+<form method="get" class="d-flex gap-2 mb-2">
+  <input name="q" value="@Context.Request.Query["q"]" placeholder="Recherche" class="form-control">
+  @if (Model.Titre == "Livre") { <label><input type="checkbox" name="dispo" value="true"> Disponibles</label> }
+  <button class="btn btn-primary">OK</button>
+</form>
+<a asp-action="Create">Ajouter</a>
+@if (Model.Titre == "Livre") { <a asp-action="Ajouter">| Ajouter (ViewModel)</a> }
+<table class="table">
+  <tr>@foreach (var h in Model.Headers) { <th>@h</th> }<th></th></tr>
+  @foreach (var r in Model.Rows)
+  {
+    <tr>@foreach (var c in r.Cells) { <td>@c</td> }
+      <td><a asp-action="Details" asp-route-id="@r.Id">Détails</a> <a asp-action="Edit" asp-route-id="@r.Id">Modifier</a>
+      @if (User.IsInRole("Administrateur")) { <a asp-action="Delete" asp-route-id="@r.Id">Supprimer</a> }</td></tr>
+  }
+</table>

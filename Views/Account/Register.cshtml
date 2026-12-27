@@ -1,0 +1,4 @@
+@model RegisterVm
+<h2>Inscription</h2><form method="post"><div asp-validation-summary="All" class="text-danger"></div>
+<input asp-for="Nom" placeholder="Nom" class="form-control"><input asp-for="Prenom" placeholder="Prénom" class="form-control">
+<input asp-for="Email" placeholder="Email" class="form-control"><input asp-for="Password" placeholder="Mot de passe" class="form-control"><button class="btn btn-primary">Créer</button></form>

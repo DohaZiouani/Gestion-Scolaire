@@ -1,0 +1,5 @@
+@model CrudVm
+<h2>@Model.Titre</h2>
+<dl>@for (var i = 0; i < Model.Headers.Length; i++) { <dt>@Model.Headers[i]</dt><dd>@Model.Rows[0].Cells[i]</dd> }</dl>
+@if (ViewBag.Delete == true) { <form asp-action="Delete" asp-route-id="@Model.Rows[0].Id" method="post"><button class="btn btn-danger">Confirmer la suppression</button></form> }
+<a asp-action="Index">Retour</a>

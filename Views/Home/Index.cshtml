@@ -1,0 +1,19 @@
+<div class="text-center mb-4">
+  <h2>Bienvenue sur la plateforme de gestion scolaire</h2>
+  <p class="text-muted">Gérez les étudiants, les filières, les enseignants et les inscriptions.</p>
+</div>
+<div class="row g-3">
+@foreach (var (c, texte) in new[] {
+  ("Etudiant", "Étudiants"), ("Filiere", "Filières"), ("Enseignant", "Enseignants"),
+  ("Inscription", "Inscriptions"), ("Livre", "Bibliothèque"), ("Formation", "Formations") })
+{
+  <div class="col-sm-6 col-lg-4"><div class="card h-100 text-center shadow-sm"><div class="card-body">
+    <h5>@texte</h5>
+    <a class="stretched-link" asp-controller="@c" asp-action="Index">Ouvrir</a>
+  </div></div></div>
+}
+</div>
+<div class="text-center mt-4">
+  <a class="btn btn-outline-primary" asp-action="Membre">Page membres</a>
+  <a class="btn btn-outline-dark" asp-action="Admin">Page admin</a>
+</div>
