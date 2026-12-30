@@ -1,6 +1,7 @@
 # Gestion Scolaire
 
-Application web ASP.NET Core MVC et Entity Framework Core, réalisée dans le cadre du TP du chapitre 3 (EMSI Tanger).
+Application web ASP.NET Core MVC et Entity Framework Core, réalisée dans le cadre du TP du chapitre 3 .NET 
+
 
 ## Fonctionnalités
 
